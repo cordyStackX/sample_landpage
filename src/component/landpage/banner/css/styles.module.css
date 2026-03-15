@@ -1,0 +1,88 @@
+.container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.banner_contain {
+    width: 100%;
+    height: 30vh;
+    display: flex;
+    flex-flow: column;
+    justify-content: space-evenly;
+    position: relative;
+}
+.banner_contain h2 {
+    font-size: 3rem;
+    animation: fade_in 1000ms ease forwards;
+}
+@keyframes fade_in {
+    0% {
+      transform: translateY(10px);
+      opacity: 0;  
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+.banner_contain h1, .banner_contain h3 {
+    flex-wrap: wrap;
+    gap: 10px;
+    /* font-size: clamp(2.2rem, 1rem + 3vw, 4rem); */
+    margin: 0 1rem;
+    opacity: 1;
+    transition: 0.8s ease;
+    display: flex;
+    justify-content: left;
+    align-items: center;
+}
+.banner_contain h1 {
+    font-size: clamp(2.2rem, 1rem + 3vw, 4rem);
+}
+.banner_contain h3 {
+    font-size: clamp(1rem, 1rem + 1vw, 1.6rem);
+}
+.banner_contain h1 span, .banner_contain h3 span {
+    opacity: 0;
+    transform: translateX(50px);
+    display: inline-block;
+    transition: all 0.8s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.banner_contain h1[style*='--fade-in: 1'] span, .banner_contain h3[style*='--fade-in-h3: 1'] span {
+    opacity: 1;
+    transform: translateX(0);
+}
+.banner_contain h1 span:nth-child(1), .banner_contain h3 span:nth-child(1) { transition-delay: 0s; }
+.banner_contain h1 span:nth-child(2), .banner_contain h3 span:nth-child(2) { transition-delay: 0.1s; }
+.banner_contain h1 span:nth-child(3), .banner_contain h3 span:nth-child(3) { transition-delay: 0.2s; }
+.banner_contain h1 span:nth-child(4), .banner_contain h3 span:nth-child(4) { transition-delay: 0.3s; }
+.banner_contain h1 span:nth-child(5) { transition-delay: 0.4s; }
+.banner_contain h1 span:nth-child(6) { transition-delay: 0.5s; }
+.banner_contain h1 span:nth-child(7) { transition-delay: 0.6s; }
+.banner_contain h1 span:nth-child(8) { transition-delay: 0.7s; }
+.banner_contain h1 span:nth-child(9) { transition-delay: 0.8s; }
+.banner_contain h1 span:nth-child(10) { transition-delay: 0.9s; }
+.banner_contain h1 span:nth-child(11) { transition-delay: 1.0s; }
+
+.profile {
+    position: absolute;
+    right: 300px;
+    overflow: hidden;
+    border-radius: 50%;
+    animation: rotate_in 2000ms ease forwards;
+}
+@keyframes rotate_in {
+    0% {
+        opacity: 0;
+        transform: rotate(360deg) scale(0.1);
+    }
+    100% {
+        opacity: 1;
+        transform: rotate(0) scale(1);
+    }
+}
